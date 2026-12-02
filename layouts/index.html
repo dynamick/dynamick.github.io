@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="hero">
+  {{ .Content }}
+</section>
+
+<section class="section">
+  <h2>Progetti in evidenza</h2>
+  <div class="cards">
+    {{ range first 3 (where .Site.RegularPages "Section" "progetti").ByWeight }}
+      <article class="card">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description }}</p>
+      </article>
+    {{ end }}
+  </div>
+  <p><a href="/progetti/">Tutti i progetti →</a></p>
+</section>
+{{ end }}

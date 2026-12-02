@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article class="page project">
+  <p class="back"><a href="/progetti/">← Tutti i progetti</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description }}</p>
+
+  <ul class="tags">
+    {{ range .Params.tech }}<li>{{ . }}</li>{{ end }}
+  </ul>
+
+  {{ with .Params.links }}
+    <p class="project-links">
+      {{ range . }}
+        <a class="button" href="{{ .url }}" rel="noopener">{{ .label }}</a>
+      {{ end }}
+    </p>
+  {{ end }}
+
+  {{ .Content }}
+</article>
+{{ end }}
