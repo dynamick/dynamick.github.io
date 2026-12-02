@@ -1,11 +1,32 @@
 baseURL = "https://dynamick.it/"
-locale = "it-IT"
 title = "Dynamick"
+defaultContentLanguage = "it"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
+theme = "PaperMod"
 
 [params]
   description = "Michele Gobbi: progetti, codice e foto. Sviluppatore software a Verona."
+  defaultTheme = "auto"
+  ShowReadingTime = false
+  ShowShareButtons = false
+  ShowCodeCopyButtons = false
+  ShowBreadCrumbs = false
+  ShowPostNavLinks = false
+  ShowToc = false
+
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/dynamick"
+
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/michele-gobbi-295809/"
+
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:info@dynamick.it"
 
 [markup.goldmark.renderer]
   unsafe = false
@@ -45,3 +66,8 @@ disableKinds = ["taxonomy", "term", "RSS"]
   name = "Contatti"
   url = "/contatti/"
   weight = 6
+
+[languages.it]
+  label = "Italiano"
+  weight = 1
+  locale = "it-IT"
