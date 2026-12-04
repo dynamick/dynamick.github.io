@@ -1,0 +1,17 @@
+/* Cover image for project cards (set with `image:` in the front matter) */
+.project-card.has-cover {
+  flex-direction: column;
+  align-items: stretch;
+  gap: .6rem;
+}
+.project-card.has-cover .project-logo {
+  display: none;
+}
+.project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}

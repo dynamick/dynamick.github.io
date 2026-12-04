@@ -2,6 +2,7 @@
 title: "Receptionist AI 3D"
 description: "Prototipo di receptionist AI 3D interattivo: parla, risponde ed esegue comandi naturali come «saluta» o «balla»."
 weight: 1
+image: "images/projects/receptionist-ai-3d.png"
 tags: ["React", "three.js", "Gemini 2.5 Flash", "PlayerZero", "Mixamo", "Convert3D"]
 external_url: "https://receptionist-ai-696108077748.us-west1.run.app/"
 ---
