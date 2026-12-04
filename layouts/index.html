@@ -54,6 +54,7 @@
     </ul>
   </div>
 
+  <img src="{{ "images/avatar.png" | relURL }}" alt="Michele Gobbi" width="180" height="180" style="display:block;margin:0 auto 1rem;width:180px;height:auto">
   <h1 class="hero-name">{{ .Site.Params.name | default .Site.Title }}{{ with .Site.Params.aka }} <span class="hero-aka">aka {{ . }}</span>{{ end }}</h1>
   {{ with .Site.Params.bio }}<p class="hero-bio">{{ . }}</p>{{ end }}
   {{ with .Site.Params.location }}<p class="hero-meta">{{ . }}</p>{{ end }}
