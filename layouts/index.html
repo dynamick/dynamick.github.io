@@ -387,60 +387,13 @@
       });
     }
 
-    // Scroll physics: each layer is a damped spring. Scrolling down pushes the
-    // sparkles up (they lag behind the page), scrolling up pushes them down.
-    // The floating layer is lighter, so it reacts more than the orbiting one.
-    function makeLayer(stiffness, damping, factor) {
-      var node = document.createElement('span');
-      node.className = 'layer';
-      box.appendChild(node);
-      return { node: node, y: 0, v: 0, k: stiffness, c: damping, f: factor };
-    }
-    var layers = [makeLayer(55, 5, 0.9), makeLayer(45, 4.5, 1.3)];
-    var orbitLayer = layers[0].node;
-    var floatLayer = layers[1].node;
-
-    var lastScrollY = window.scrollY;
-    var running = false;
-    var lastFrame = 0;
-
-    function step(now) {
-      var dt = Math.min((now - lastFrame) / 1000, 1 / 30);
-      lastFrame = now;
-      var moving = false;
-      layers.forEach(function (L) {
-        var acceleration = -L.k * L.y - L.c * L.v;
-        L.v += acceleration * dt;
-        L.y += L.v * dt;
-        if (Math.abs(L.y) > 0.05 || Math.abs(L.v) > 0.05) {
-          moving = true;
-        } else {
-          L.y = 0;
-          L.v = 0;
-        }
-        L.node.style.transform = 'translate3d(0,' + L.y.toFixed(2) + 'px,0)';
-      });
-      if (moving) {
-        requestAnimationFrame(step);
-      } else {
-        running = false;
-      }
-    }
-
-    function kick() {
-      if (running) return;
-      running = true;
-      lastFrame = performance.now();
-      requestAnimationFrame(step);
-    }
-
-    window.addEventListener('scroll', function () {
-      var dy = window.scrollY - lastScrollY;
-      lastScrollY = window.scrollY;
-      dy = Math.max(-60, Math.min(60, dy));
-      layers.forEach(function (L) { L.v -= dy * L.f * 6; });
-      kick();
-    }, { passive: true });
+    // Two plain containers, one per layer; no scroll handling, so no extra work per frame
+    var orbitLayer = document.createElement('span');
+    orbitLayer.className = 'layer';
+    box.appendChild(orbitLayer);
+    var floatLayer = document.createElement('span');
+    floatLayer.className = 'layer';
+    box.appendChild(floatLayer);
 
     // Start with staggered births so the sparkles do not all appear together
     for (var i = 0; i < 5; i++) { setTimeout(spawnOrbit, i * 1200); }
