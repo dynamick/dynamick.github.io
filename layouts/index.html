@@ -396,7 +396,7 @@
       box.appendChild(node);
       return { node: node, y: 0, v: 0, k: stiffness, c: damping, f: factor };
     }
-    var layers = [makeLayer(55, 5.5, 0.35), makeLayer(38, 4, 0.6)];
+    var layers = [makeLayer(55, 5, 0.9), makeLayer(45, 4.5, 1.3)];
     var orbitLayer = layers[0].node;
     var floatLayer = layers[1].node;
 
@@ -437,8 +437,8 @@
     window.addEventListener('scroll', function () {
       var dy = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
-      dy = Math.max(-120, Math.min(120, dy));
-      layers.forEach(function (L) { L.v -= dy * L.f * 8; });
+      dy = Math.max(-60, Math.min(60, dy));
+      layers.forEach(function (L) { L.v -= dy * L.f * 6; });
       kick();
     }, { passive: true });
 
