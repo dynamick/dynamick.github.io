@@ -250,7 +250,7 @@
     width: var(--size);
     height: var(--size);
     color: var(--c);
-    filter: drop-shadow(0 0 2px var(--c));
+    filter: drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 5px #fff7c2);
     animation: life var(--life) ease-in-out forwards;
   }
   .glyph svg {
@@ -277,8 +277,8 @@
   }
   @keyframes life {
     0%   { opacity: 0; transform: scale(.2) rotate(-30deg); }
-    20%  { opacity: .5; transform: scale(1) rotate(0deg); }
-    75%  { opacity: .5; transform: scale(1.05) rotate(20deg); }
+    20%  { opacity: .95; transform: scale(1) rotate(0deg); }
+    75%  { opacity: .95; transform: scale(1.05) rotate(20deg); }
     100% { opacity: 0; transform: scale(.3) rotate(60deg); }
   }
 
@@ -291,7 +291,7 @@
     var box = document.querySelector('.sparkles');
     if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    var colors = ['#fff3b0', '#ffe066', '#bfe9ff', '#ffffff', '#ffd6e0'];
+    var colors = ['#ffffff', '#fffdf2', '#fff8d6', '#fff3b0', '#ffffff'];
     var SVG_NS = 'http://www.w3.org/2000/svg';
 
     function rand(min, max) { return min + Math.random() * (max - min); }
