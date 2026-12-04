@@ -203,6 +203,7 @@
     width: 180px;
     height: auto;
   }
+  /* Centre of the orbit: the middle of the avatar */
   .sparkles {
     position: absolute;
     left: 50%;
@@ -212,50 +213,81 @@
     pointer-events: none;
     z-index: 2;
   }
-  .spark {
+  /* Each orbit is rotated to its start angle, then spins slowly around the avatar */
+  .orbit {
     position: absolute;
     left: 0;
     top: 0;
-    font-size: var(--size, 14px);
-    line-height: 1;
-    color: var(--c, #ffd166);
-    transform: translate(-50%, -50%);
-    animation: spark-burst 1.4s ease-out forwards;
-    text-shadow: 0 0 6px var(--c, #ffd166);
+    transform: rotate(var(--start));
   }
-  @keyframes spark-burst {
-    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
-    15%  { opacity: 1; }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(160deg); }
+  .spin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: orbit var(--dur) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .star {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%) translateX(var(--r));
+  }
+  .glyph {
+    display: block;
+    font-size: var(--size);
+    line-height: 1;
+    color: var(--c);
+    text-shadow: 0 0 6px var(--c), 0 0 14px var(--c), 0 0 24px #ffffff;
+    animation: twinkle var(--tw) ease-in-out infinite;
+    animation-delay: var(--twd);
+  }
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .45; transform: scale(.75); }
+    50%      { opacity: 1;   transform: scale(1.15); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .spark { display: none; }
+    .sparkles { display: none; }
   }
 </style>
 <script>
   (function () {
     var box = document.querySelector('.sparkles');
     if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var colors = ['#ffd166', '#7dd3fc', '#ffffff', '#fca5a5'];
-    function burst() {
-      if (document.hidden) return;
-      var n = 3 + Math.floor(Math.random() * 3);
-      for (var i = 0; i < n; i++) {
-        var s = document.createElement('span');
-        var angle = Math.random() * Math.PI * 2;
-        var dist = 90 + Math.random() * 70;
-        s.className = 'spark';
-        s.textContent = '\u2726';
-        s.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
-        s.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
-        s.style.setProperty('--size', (14 + Math.random() * 12).toFixed(0) + 'px');
-        s.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
-        box.appendChild(s);
-        setTimeout(function (el) { return function () { el.remove(); }; }(s), 1500);
-      }
+    var colors = ['#fff3b0', '#ffe066', '#bfe9ff', '#ffffff', '#ffd6e0'];
+    var count = 7;
+    for (var i = 0; i < count; i++) {
+      var orbit = document.createElement('span');
+      orbit.className = 'orbit';
+      orbit.style.setProperty('--start', (i * (360 / count) + Math.random() * 30).toFixed(1) + 'deg');
+
+      var spin = document.createElement('span');
+      spin.className = 'spin';
+      var dur = 18 + Math.random() * 10;
+      spin.style.setProperty('--dur', dur.toFixed(1) + 's');
+      spin.style.setProperty('--delay', (-Math.random() * dur).toFixed(1) + 's');
+
+      var star = document.createElement('span');
+      star.className = 'star';
+      star.style.setProperty('--r', (100 + Math.random() * 50).toFixed(0) + 'px');
+
+      var glyph = document.createElement('span');
+      glyph.className = 'glyph';
+      glyph.textContent = '\u2726';
+      glyph.style.setProperty('--size', (16 + Math.random() * 10).toFixed(0) + 'px');
+      glyph.style.setProperty('--c', colors[i % colors.length]);
+      glyph.style.setProperty('--tw', (3 + Math.random() * 2).toFixed(1) + 's');
+      glyph.style.setProperty('--twd', (-Math.random() * 4).toFixed(1) + 's');
+
+      star.appendChild(glyph);
+      spin.appendChild(star);
+      orbit.appendChild(spin);
+      box.appendChild(orbit);
     }
-    burst();
-    setInterval(burst, 900);
   })();
 </script>
 {{ end }}
