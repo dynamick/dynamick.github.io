@@ -350,7 +350,7 @@
       star.appendChild(makeGlyph(life));
       spin.appendChild(star);
       orbit.appendChild(spin);
-      box.appendChild(orbit);
+      orbitLayer.appendChild(orbit);
 
       spin.addEventListener('animationend', function (e) {
         if (e.target !== spin) return;
@@ -378,7 +378,7 @@
       el.style.setProperty('--life', life.toFixed(1) + 's');
 
       el.appendChild(makeGlyph(life));
-      box.appendChild(el);
+      floatLayer.appendChild(el);
 
       el.addEventListener('animationend', function (e) {
         if (e.target !== el) return;
@@ -386,6 +386,61 @@
         spawnFloat();
       });
     }
+
+    // Scroll physics: each layer is a damped spring. Scrolling down pushes the
+    // sparkles up (they lag behind the page), scrolling up pushes them down.
+    // The floating layer is lighter, so it reacts more than the orbiting one.
+    function makeLayer(stiffness, damping, factor) {
+      var node = document.createElement('span');
+      node.className = 'layer';
+      box.appendChild(node);
+      return { node: node, y: 0, v: 0, k: stiffness, c: damping, f: factor };
+    }
+    var layers = [makeLayer(55, 5.5, 0.35), makeLayer(38, 4, 0.6)];
+    var orbitLayer = layers[0].node;
+    var floatLayer = layers[1].node;
+
+    var lastScrollY = window.scrollY;
+    var running = false;
+    var lastFrame = 0;
+
+    function step(now) {
+      var dt = Math.min((now - lastFrame) / 1000, 1 / 30);
+      lastFrame = now;
+      var moving = false;
+      layers.forEach(function (L) {
+        var acceleration = -L.k * L.y - L.c * L.v;
+        L.v += acceleration * dt;
+        L.y += L.v * dt;
+        if (Math.abs(L.y) > 0.05 || Math.abs(L.v) > 0.05) {
+          moving = true;
+        } else {
+          L.y = 0;
+          L.v = 0;
+        }
+        L.node.style.transform = 'translate3d(0,' + L.y.toFixed(2) + 'px,0)';
+      });
+      if (moving) {
+        requestAnimationFrame(step);
+      } else {
+        running = false;
+      }
+    }
+
+    function kick() {
+      if (running) return;
+      running = true;
+      lastFrame = performance.now();
+      requestAnimationFrame(step);
+    }
+
+    window.addEventListener('scroll', function () {
+      var dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      dy = Math.max(-120, Math.min(120, dy));
+      layers.forEach(function (L) { L.v -= dy * L.f * 8; });
+      kick();
+    }, { passive: true });
 
     // Start with staggered births so the sparkles do not all appear together
     for (var i = 0; i < 7; i++) { setTimeout(spawnOrbit, i * 600); }
