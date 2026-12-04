@@ -1,7 +1,10 @@
 {{ define "main" }}
 <section id="home" class="hero reveal">
   <div class="hero-identity">
-  <img src="{{ "images/avatar-5.png" | relURL }}" alt="Michele Gobbi" width="180" height="180" style="display:block;margin:0 auto 1rem;width:180px;height:auto">
+  <div class="hero-photo">
+    <img src="{{ "images/avatar-5.png" | relURL }}" alt="Michele Gobbi" width="180" height="180" class="hero-photo-img">
+    <span class="sparkles" aria-hidden="true"></span>
+  </div>
     {{ with .Site.Params.hero }}
     <div class="avatar-wrap flicker" data-hold-a="{{ .hold_a | default 4500 }}" data-hold-b="{{ .hold_b | default 1500 }}" data-delay="0">
       <img src="{{ .avatar1 | relURL }}" alt="" class="avatar avatar-a" width="168" height="168">
@@ -187,5 +190,72 @@
 
 <script>
   window.CURRENT_ROLES = {{ .Site.Params.current_roles | jsonify | safeJS }};
+</script>
+
+<style>
+  .hero-photo {
+    position: relative;
+    width: 180px;
+    margin: 0 auto 1rem;
+  }
+  .hero-photo-img {
+    display: block;
+    width: 180px;
+    height: auto;
+  }
+  .sparkles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .spark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: var(--size, 14px);
+    line-height: 1;
+    color: var(--c, #ffd166);
+    transform: translate(-50%, -50%);
+    animation: spark-burst 1.4s ease-out forwards;
+    text-shadow: 0 0 6px var(--c, #ffd166);
+  }
+  @keyframes spark-burst {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+    15%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(160deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spark { display: none; }
+  }
+</style>
+<script>
+  (function () {
+    var box = document.querySelector('.sparkles');
+    if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#ffd166', '#7dd3fc', '#ffffff', '#fca5a5'];
+    function burst() {
+      if (document.hidden) return;
+      var n = 3 + Math.floor(Math.random() * 3);
+      for (var i = 0; i < n; i++) {
+        var s = document.createElement('span');
+        var angle = Math.random() * Math.PI * 2;
+        var dist = 90 + Math.random() * 70;
+        s.className = 'spark';
+        s.textContent = '\u2726';
+        s.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--size', (14 + Math.random() * 12).toFixed(0) + 'px');
+        s.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+        box.appendChild(s);
+        setTimeout(function (el) { return function () { el.remove(); }; }(s), 1500);
+      }
+    }
+    burst();
+    setInterval(burst, 900);
+  })();
 </script>
 {{ end }}
