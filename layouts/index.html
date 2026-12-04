@@ -250,7 +250,7 @@
     width: var(--size);
     height: var(--size);
     color: var(--c);
-    filter: drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 9px var(--c));
+    filter: drop-shadow(0 0 2px var(--c));
     animation: life var(--life) ease-in-out forwards;
   }
   .glyph svg {
@@ -277,8 +277,8 @@
   }
   @keyframes life {
     0%   { opacity: 0; transform: scale(.2) rotate(-30deg); }
-    20%  { opacity: 1; transform: scale(1) rotate(0deg); }
-    75%  { opacity: 1; transform: scale(1.05) rotate(20deg); }
+    20%  { opacity: .5; transform: scale(1) rotate(0deg); }
+    75%  { opacity: .5; transform: scale(1.05) rotate(20deg); }
     100% { opacity: 0; transform: scale(.3) rotate(60deg); }
   }
 
@@ -319,7 +319,7 @@
     function makeGlyph(life) {
       var glyph = document.createElement('span');
       glyph.className = 'glyph';
-      glyph.style.setProperty('--size', rand(14, 28).toFixed(0) + 'px');
+      glyph.style.setProperty('--size', rand(7, 13).toFixed(0) + 'px');
       glyph.style.setProperty('--c', pick(colors));
       glyph.style.setProperty('--life', life.toFixed(1) + 's');
       glyph.appendChild(makeStar());
@@ -328,7 +328,7 @@
 
     // Orbiting sparkle: lives for a while around the avatar, then is reborn elsewhere
     function spawnOrbit() {
-      var life = rand(7, 13);
+      var life = rand(16, 24);
       var direction = Math.random() < 0.5 ? -1 : 1;
 
       var orbit = document.createElement('span');
@@ -338,7 +338,7 @@
       var spin = document.createElement('span');
       spin.className = 'spin';
       spin.style.setProperty('--life', life.toFixed(1) + 's');
-      spin.style.setProperty('--sweep', (direction * rand(180, 330)).toFixed(0) + 'deg');
+      spin.style.setProperty('--sweep', (direction * rand(50, 120)).toFixed(0) + 'deg');
 
       var star = document.createElement('span');
       star.className = 'star';
@@ -361,11 +361,11 @@
 
     // Floating sparkle: born in empty space around the avatar, drifts, dies, is reborn
     function spawnFloat() {
-      var life = rand(5, 9);
+      var life = rand(10, 15);
       var angle = rand(0, Math.PI * 2);
       var radius = rand(80, 170);
       var driftAngle = rand(0, Math.PI * 2);
-      var drift = rand(14, 40);
+      var drift = rand(6, 16);
 
       var el = document.createElement('span');
       el.className = 'float';
@@ -443,8 +443,8 @@
     }, { passive: true });
 
     // Start with staggered births so the sparkles do not all appear together
-    for (var i = 0; i < 7; i++) { setTimeout(spawnOrbit, i * 600); }
-    for (var f = 0; f < 6; f++) { setTimeout(spawnFloat, f * 800); }
+    for (var i = 0; i < 5; i++) { setTimeout(spawnOrbit, i * 1200); }
+    for (var f = 0; f < 4; f++) { setTimeout(spawnFloat, f * 1500); }
   })();
 </script>
 {{ end }}
