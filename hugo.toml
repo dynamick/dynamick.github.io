@@ -3,71 +3,34 @@ title = "Dynamick"
 defaultContentLanguage = "it"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "RSS"]
-theme = "PaperMod"
+theme = "hugo-theme-freaky"
 
 [params]
+  handle = "dynamick"
+  name = "Michele Gobbi"
+  bio = "Sviluppatore software a Verona. Lavoro su applicazioni React ad alta qualità."
+  location = "Verona, Italia"
   description = "Michele Gobbi: progetti, codice e foto. Sviluppatore software a Verona."
-  defaultTheme = "auto"
-  ShowReadingTime = false
-  ShowShareButtons = false
-  ShowCodeCopyButtons = false
-  ShowBreadCrumbs = false
-  ShowPostNavLinks = false
-  ShowToc = false
+  current_roles = [
+    "Applicazioni React ad alta qualità",
+    "Esperimenti con 3D e AI",
+    "Raspberry Pi e hardware",
+  ]
 
+  [params.about]
+    lead = "Sviluppatore software a Verona, focalizzato su applicazioni React ad alta qualità."
+    body = """Vengo da un percorso ampio: temi WordPress HTML5 (autore esclusivo per ThemeForest), siti e marketplace con Ruby on Rails e Laravel, app mobili ibride con Cordova e Ionic, e sperimentazioni con 3D e intelligenza artificiale.
 
-  [[params.socialIcons]]
-    name = "github"
-    url = "https://github.com/dynamick"
+Fuori dal lavoro mi interessano l'hardware con Raspberry Pi, la fotografia e le cose fatte con cura."""
 
-  [[params.socialIcons]]
-    name = "linkedin"
-    url = "https://www.linkedin.com/in/michele-gobbi-295809/"
-
-  [[params.socialIcons]]
-    name = "email"
-    url = "mailto:info@dynamick.it"
-
-[markup.goldmark.renderer]
-  unsafe = false
-
-[[menus.main]]
-  identifier = "home"
-  name = "Home"
-  url = "/"
-  weight = 1
-
-[[menus.main]]
-  identifier = "chi-sono"
-  name = "Chi sono"
-  url = "/chi-sono/"
-  weight = 2
-
-[[menus.main]]
-  identifier = "progetti"
-  name = "Progetti"
-  url = "/progetti/"
-  weight = 3
-
-[[menus.main]]
-  identifier = "open-source"
-  name = "Open source"
-  url = "/open-source/"
-  weight = 4
-
-[[menus.main]]
-  identifier = "foto"
-  name = "Foto"
-  url = "/foto/"
-  weight = 5
-
-[[menus.main]]
-  identifier = "contatti"
-  name = "Contatti"
-  url = "/contatti/"
-  weight = 6
+  [params.social]
+    github = "https://github.com/dynamick"
+    linkedin = "https://www.linkedin.com/in/michele-gobbi-295809/"
 
 [languages.it]
   label = "Italiano"
   weight = 1
   locale = "it-IT"
+
+[markup.goldmark.renderer]
+  unsafe = false
