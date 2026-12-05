@@ -7,5 +7,3 @@ external_url: "https://oriocenter.it"
 ---
 
 Un progetto Laravel per uno dei grandi centri commerciali del nord Italia. Il sito è multilingua e integra le API per recuperare i film in programmazione al cinema.
-
-[Visita il sito](https://oriocenter.it)  

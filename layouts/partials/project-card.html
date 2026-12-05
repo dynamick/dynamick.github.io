@@ -1,9 +1,4 @@
-{{ if .Params.external_url }}
-<a href="{{ .Params.external_url }}" class="project-card{{ with .Params.image }} has-cover{{ end }}" target="_blank" rel="noopener">
-{{ else }}
 <a href="{{ .RelPermalink }}" class="project-card{{ with .Params.image }} has-cover{{ end }}">
-{{ end }}
-  {{ with .Params.image }}<img class="project-cover" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
   <div class="project-logo" aria-hidden="true">
     {{ with .Params.logo }}
       <img src="{{ . | relURL }}" alt="">

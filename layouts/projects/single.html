@@ -1,0 +1,30 @@
+{{ define "main" }}
+<article class="post reveal in project-page">
+  <header class="post-header">
+    <p class="post-meta"><span class="accent">~$</span> cat {{ .File.BaseFileName }}.md</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}<p class="project-lead">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ with .Params.image }}
+  <img class="project-hero-img" src="{{ . | relURL }}" alt="{{ $.Title }}">
+  {{ end }}
+
+  {{ with .Params.tags }}
+  <ul class="project-tags">
+    {{ range . }}<li>{{ . }}</li>{{ end }}
+  </ul>
+  {{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <p class="project-actions">
+    {{ with .Params.external_url }}<a class="project-btn" href="{{ . }}" target="_blank" rel="noopener">Vai al progetto →</a>{{ end }}
+    {{ with .Params.repo }}<a class="project-btn project-btn-alt" href="{{ . }}" target="_blank" rel="noopener">Codice</a>{{ end }}
+  </p>
+
+  <p class="back"><a href="{{ `/` | relURL }}#projects">← tutti i progetti</a></p>
+</article>
+{{ end }}

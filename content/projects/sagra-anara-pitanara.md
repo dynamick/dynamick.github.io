@@ -7,5 +7,3 @@ external_url: "https://www.anarapitanara.it"
 ---
 
 Sviluppo e direzione artistica del sito. Il progetto, nato su WordPress, è stato ripensato con uno stile moderno, con contenuti riorganizzati in ottica user-centric e immagini evocative accostate ai testi.
-
-[Visita il sito](https://www.anarapitanara.it)  

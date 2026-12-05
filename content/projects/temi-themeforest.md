@@ -7,5 +7,3 @@ external_url: "http://themeforest.net/user/dynamick74"
 ---
 
 Sviluppo temi WordPress HTML5 responsive per Envato ThemeForest, in qualità di autore esclusivo.
-
-[Profilo ThemeForest](http://themeforest.net/user/dynamick74)  
