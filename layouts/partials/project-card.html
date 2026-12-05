@@ -1,4 +1,5 @@
 <a href="{{ .RelPermalink }}" class="project-card{{ with .Params.image }} has-cover{{ end }}">
+  {{ with .Params.image }}<img class="project-cover" src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
   <div class="project-logo" aria-hidden="true">
     {{ with .Params.logo }}
       <img src="{{ . | relURL }}" alt="">
