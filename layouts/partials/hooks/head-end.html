@@ -1,10 +1,67 @@
 {{/* Site-level stylesheet, loaded after the theme CSS */}}
 <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
 
-{{/* Google Tag Manager container (tracking ID from the site owner) */}}
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTCP5RVL"></script>
+{{/* Cookie consent: Google Tag Manager (GTM-MTCP5RVL) loads only after the visitor accepts. */}}
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+(function () {
+  var KEY = 'cookie-consent';
+  var GTM_ID = 'GTM-MTCP5RVL';
+
+  function readChoice() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function saveChoice(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) { /* storage blocked: the banner will show again */ }
+  }
+
+  function loadGTM() {
+    if (window.__gtmLoaded) return;
+    window.__gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+
+  function hideBanner() {
+    var b = document.getElementById('cookie-banner');
+    if (b) b.parentNode.removeChild(b);
+  }
+
+  function showBanner() {
+    if (document.getElementById('cookie-banner')) return;
+    var b = document.createElement('div');
+    b.id = 'cookie-banner';
+    b.className = 'cookie-banner';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Consenso ai cookie');
+    b.innerHTML =
+      '<p>Uso Google Tag Manager per misurare le visite al sito. Accetti il tracciamento?</p>' +
+      '<div class="cookie-actions">' +
+      '<button type="button" class="cookie-btn" data-choice="rejected">Rifiuta</button>' +
+      '<button type="button" class="cookie-btn cookie-btn-primary" data-choice="accepted">Accetta</button>' +
+      '</div>';
+    b.addEventListener('click', function (e) {
+      var choice = e.target.getAttribute && e.target.getAttribute('data-choice');
+      if (!choice) return;
+      saveChoice(choice);
+      hideBanner();
+      if (choice === 'accepted') loadGTM();
+    });
+    document.body.appendChild(b);
+  }
+
+  // Footer link: reopen the banner to change the choice.
+  window.openCookieSettings = showBanner;
+
+  var choice = readChoice();
+  if (choice === 'accepted') {
+    loadGTM();
+  } else if (choice !== 'rejected') {
+    document.addEventListener('DOMContentLoaded', showBanner);
+  }
+})();
 </script>
