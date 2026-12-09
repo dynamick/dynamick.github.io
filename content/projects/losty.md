@@ -4,7 +4,7 @@ description: "Il problema principale dei servizi Lost & Found è mettere in cont
 weight: 2
 logo: "images/projects/losty/icon.png"
 logo_full: "images/projects/losty/logo-dark.png"
-image: "images/projects/losty/home-map.jpg"
+image: "images/projects/losty/cover.jpg"
 tags: ["React", "TypeScript", "Vite", "Supabase", "Gemini 2.5 Flash", "Vercel"]
 external_url: "https://losty.dynamick.it"
 repo: "https://github.com/dynamick/losty.me"
