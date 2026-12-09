@@ -70,3 +70,19 @@
   background: #fff;
   margin-bottom: .8rem;
 }
+
+/* Full logo on a dark panel, so the white text stays readable in both themes */
+.project-logo-full {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .7rem 1.1rem;
+  border-radius: 14px;
+  background: #15171b;
+  line-height: 0;
+}
+.project-logo-full img {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 100%;
+}

@@ -2,8 +2,12 @@
 <article class="post reveal in project-page">
   <header class="post-header">
     <p class="post-meta"><span class="accent">~$</span> cat {{ .File.BaseFileName }}.md</p>
+    {{ with .Params.logo_full }}
+    <h1 class="project-logo-full"><img src="{{ . | relURL }}" alt="{{ $.Title }}"></h1>
+    {{ else }}
     {{ with .Params.logo }}<img class="project-page-icon" src="{{ . | relURL }}" alt="">{{ end }}
     <h1>{{ .Title }}</h1>
+    {{ end }}
     {{ with .Params.description }}<p class="project-lead">{{ . }}</p>{{ end }}
   </header>
 
