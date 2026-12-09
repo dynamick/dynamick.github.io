@@ -49,3 +49,13 @@
   border-color: var(--border);
   color: var(--muted);
 }
+
+/* Images inside article text stay within the text column */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
