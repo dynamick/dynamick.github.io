@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>Tutti i diritti riservati · {{ with .Site.Params.name }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }} · <span id="year">2026</span> · <a href="#" class="cookie-settings" onclick="openCookieSettings(); return false;">Preferenze cookie</a></p>
+    <p>Tutti i diritti riservati · {{ with .Site.Params.name }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }} · <span id="year">2026</span> · <a href="{{ "privacy/" | relURL }}">Privacy e cookie</a> · <a href="#" class="cookie-settings" onclick="openCookieSettings(); return false;">Preferenze cookie</a></p>
     {{ if not .Site.Params.hideThemeCredit }}
     <p class="theme-credit">
       Built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> ·
