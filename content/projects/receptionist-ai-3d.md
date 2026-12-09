@@ -4,7 +4,7 @@ description: "Prototipo di receptionist AI 3D interattivo: parla, risponde ed es
 weight: 1
 image: "images/projects/receptionist-ai-3d.png"
 tags: ["React", "three.js", "Gemini 2.5 Flash", "PlayerZero", "Mixamo", "Convert3D"]
-external_url: "https://receptionist-ai-696108077748.us-west1.run.app/"
+external_url: "https://receptionist-ai.ai.studio/"
 repo: "https://github.com/dynamick/receptionistAi"
 ---
 Un prototipo di receptionist AI in 3D, completamente interattivo. È nato quasi per caso, ed è un'esplorazione di come potrebbe essere un'interfaccia digitale che parla, risponde e si muove nello spazio.
