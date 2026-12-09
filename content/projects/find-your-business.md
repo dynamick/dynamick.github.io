@@ -22,3 +22,11 @@ ZonaViva risponde a una domanda semplice: in una certa zona, quale attività man
 - Frontend in React e TypeScript, costruito con Vite.
 - Mappe con Leaflet.
 - Suggerimenti con l'SDK di Google Gemini (`@google/genai`).
+
+## Screenshot
+
+![Simulatore ROI con analisi di sensibilità](/images/projects/zonaviva/cruscotto-roi.jpg)
+
+![Confronto dei formati per dimensione della struttura](/images/projects/zonaviva/confronto-formati.jpg)
+
+![Mappa con heatmap delle opportunità intorno al punto di analisi](/images/projects/zonaviva/mappa-opportunita.jpg)
