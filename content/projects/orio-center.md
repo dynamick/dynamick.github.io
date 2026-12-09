@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Orio Center"
 description: "Sito del centro commerciale Orio Center, nel nord Italia: multilingua e integrazione con le programmazioni cinematografiche."
 weight: 5

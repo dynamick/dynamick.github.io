@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "OpenLastMinute"
 description: "Marketplace di offerte last-minute per viaggi, ispirato a Pinterest e integrato con Facebook."
 weight: 2

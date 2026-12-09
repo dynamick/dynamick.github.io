@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Sagra de l'Anara Pitanara e Maravilia Festival"
 description: "Sito della Sagra de l'Anara Pitanara e del Maravilia Festival: sviluppo e direzione artistica."
 weight: 3

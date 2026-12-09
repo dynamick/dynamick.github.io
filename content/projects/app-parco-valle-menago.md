@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "App Parco Valle del Menago"
 description: "App turistico-naturalistica per il parco Valle del Menago a Verona: mappe tematiche con GPS e beacon Bluetooth BLE."
 weight: 4
