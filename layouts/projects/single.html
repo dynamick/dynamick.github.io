@@ -2,6 +2,7 @@
 <article class="post reveal in project-page">
   <header class="post-header">
     <p class="post-meta"><span class="accent">~$</span> cat {{ .File.BaseFileName }}.md</p>
+    {{ with .Params.logo }}<img class="project-page-icon" src="{{ . | relURL }}" alt="">{{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Params.description }}<p class="project-lead">{{ . }}</p>{{ end }}
   </header>
@@ -21,7 +22,7 @@
   </div>
 
   <p class="project-actions">
-    {{ with .Params.external_url }}<a class="project-btn" href="{{ . }}" target="_blank" rel="noopener">Vai al progetto →</a>{{ end }}
+    {{ with .Params.external_url }}<a class="project-btn" href="{{ . }}" target="_blank" rel="noopener">Demo →</a>{{ end }}
     {{ with .Params.repo }}<a class="project-btn project-btn-alt" href="{{ . }}" target="_blank" rel="noopener">Codice</a>{{ end }}
   </p>
 

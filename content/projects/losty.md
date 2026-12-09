@@ -2,6 +2,7 @@
 title: "Losty.me"
 description: "La bacheca globale di oggetti smarriti e ritrovati, con mappa interattiva, privacy visiva e verifica della proprietà tramite AI."
 weight: 2
+logo: "images/projects/losty/icon.png"
 image: "images/projects/losty/home-map.jpg"
 tags: ["React", "TypeScript", "Vite", "Supabase", "Gemini 2.5 Flash", "Vercel"]
 external_url: "https://losty.dynamick.it"
