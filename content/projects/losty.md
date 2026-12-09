@@ -1,6 +1,6 @@
 ---
 title: "Losty.me"
-description: "La bacheca globale di oggetti smarriti e ritrovati, con mappa interattiva, privacy visiva e verifica della proprietà tramite AI."
+description: "Il problema principale dei servizi Lost & Found è mettere in contatto chi trova un oggetto con il legittimo proprietario senza esporre i dettagli che ne provano il possesso. Losty.me lo risolve: è l'AI a chiedere i dettagli, analizzando automaticamente la foto."
 weight: 2
 logo: "images/projects/losty/icon.png"
 logo_full: "images/projects/losty/logo-dark.png"
@@ -10,7 +10,7 @@ external_url: "https://losty.dynamick.it"
 repo: "https://github.com/dynamick/losty.me"
 ---
 
-Losty.me nasce per mettere in contatto chi trova un oggetto con il suo legittimo proprietario, senza esporre pubblicamente i dettagli che ne provano il possesso e senza rendere visibile l'email di chi l'ha ritrovato.
+Il problema principale di ogni servizio Lost & Found online è mettere in contatto chi trova un oggetto con il legittimo proprietario senza esporre pubblicamente i dettagli che ne provano il possesso. Losty.me risolve questo problema: è l'AI a chiedere i dettagli dell'oggetto, analizzando automaticamente la foto, e l'email di chi ha ritrovato l'oggetto non viene mai resa pubblica.
 
 ## Come funziona
 
