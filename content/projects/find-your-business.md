@@ -1,12 +1,14 @@
 ---
-title: "Find your business"
+title: "ZonaViva"
 description: "Un'applicazione che individua le opportunità di business analizzando la densità di popolazione e la distribuzione dei servizi esistenti in un'area. Suggerisce le attività che mancano, in base alle lacune geografiche e ai dati demografici."
 weight: 4
+logo: "images/projects/zonaviva/icon.png"
+logo_full: "images/projects/zonaviva/logo-dark.png"
 tags: ["React", "TypeScript", "Vite", "Leaflet", "Gemini"]
 repo: "https://github.com/dynamick/find-your-business"
 ---
 
-Find your business risponde a una domanda semplice: in una certa zona, quale attività manca? Incrociando la densità di popolazione con la mappa dei servizi già presenti, l'app evidenzia i vuoti sul territorio e propone le attività più adatte a riempirli.
+ZonaViva risponde a una domanda semplice: in una certa zona, quale attività manca? Incrociando la densità di popolazione con la mappa dei servizi già presenti, l'app evidenzia i vuoti sul territorio e propone le attività più adatte a riempirli.
 
 ## Come funziona
 
