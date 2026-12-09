@@ -8,18 +8,21 @@ theme = "hugo-theme-freaky"
 [params]
   handle = "dynamick"
   name = "Michele Gobbi"
-  bio = "Sviluppatore software a Verona. Lavoro su applicazioni React ad alta qualità."
+  bio = "Front-end software engineer e UI/UX component designer a Verona. Web app in React, con attenzione all'esperienza d'uso."
   location = "Verona, Italia"
-  description = "Michele Gobbi: progetti, codice e foto. Sviluppatore software a Verona."
+  description = "Michele Gobbi: front-end software engineer e UI/UX component designer a Verona. Web app in React, progetti e foto."
   current_roles = [
-    "Applicazioni React ad alta qualità",
+    "Front-end software engineer",
+    "UI/UX component designer",
+    "Web app developer",
     "Esperimenti con 3D e AI",
-    "Raspberry Pi e hardware",
   ]
 
   [params.about]
-    lead = "Sviluppatore software a Verona, focalizzato su applicazioni React ad alta qualità."
-    body = """Vengo da un percorso ampio: temi WordPress HTML5 (autore esclusivo per ThemeForest), siti e marketplace con Ruby on Rails e Laravel, app mobili ibride con Cordova e Ionic, e sperimentazioni con 3D e intelligenza artificiale.
+    lead = "Front-end software engineer e web app developer a Verona, focalizzato su applicazioni React ad alta qualità e sui componenti UI/UX."
+    body = """Vengo da un percorso ampio: siti e marketplace con Ruby on Rails e Laravel, e sperimentazioni con 3D e intelligenza artificiale. Oggi mi occupo di sviluppo front-end e di web app in React e TypeScript, con un'attenzione particolare ai componenti UI/UX: interfacce chiare, accessibili e coerenti.
+
+Negli ultimi progetti ho realizzato un assistente AI 3D interattivo, un'app Lost & Found con verifica della proprietà tramite AI, un'app Android in Kotlin e Jetpack Compose e ZonaViva, una mappa per individuare le opportunità di business sul territorio.
 
 Fuori dal lavoro mi interessano l'hardware con Raspberry Pi, la fotografia e le cose fatte con cura."""
 

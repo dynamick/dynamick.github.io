@@ -2,7 +2,7 @@
 title: "Michele Gobbi"
 ---
 
-Sviluppatore software a Verona. Lavoro su applicazioni React ad alta qualità e ho alle spalle WordPress, Ruby on Rails, Laravel e app ibride con Cordova e Ionic. Mi piacciono anche Raspberry Pi, il 3D e l'AI.
+Front-end software engineer e web app developer a Verona. Lavoro su applicazioni React ad alta qualità e sui componenti UI/UX, con alle spalle Ruby on Rails e Laravel. Mi piacciono anche Raspberry Pi, il 3D e l'AI.
 
 Qui raccolgo progetti, codice e qualche scatto.
 
