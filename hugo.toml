@@ -24,7 +24,7 @@ theme = "hugo-theme-freaky"
 
 Negli ultimi progetti ho realizzato un assistente AI 3D interattivo, un'app Lost & Found con verifica della proprietà tramite AI, un'app Android in Kotlin e Jetpack Compose e ZonaViva, una mappa per individuare le opportunità di business sul territorio.
 
-Fuori dal lavoro mi interessano l'hardware con Raspberry Pi, la fotografia e le cose fatte con cura."""
+Fuori dal lavoro sono appassionato di IoT e uso il Raspberry Pi per i miei progetti personali, che raccolgo su <a href="https://www.hackster.io/dynamick" target="_blank" rel="noopener">Hackster</a>. Sono anche un fotoamatore: le mie foto sono su <a href="https://500px.com/p/dynamick" target="_blank" rel="noopener">500px</a>. Mi piacciono le cose fatte con cura."""
 
   [params.social]
     github = "https://github.com/dynamick"
