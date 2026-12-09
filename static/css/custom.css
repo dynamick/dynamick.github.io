@@ -10,7 +10,8 @@
 .project-cover {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   border-radius: 10px;
   border: 1px solid var(--border);
 }
@@ -85,18 +86,12 @@
   max-width: 100%;
 }
 
-/* Phone screenshots (title="phone") sit side by side, centred, in their paragraph */
-.prose p:has(> img[title="phone"]) {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: .8rem;
-}
+/* Phone screenshots (title="phone") sit side by side at a readable height */
 .prose img[title="phone"] {
-  display: block;
-  width: 44%;
-  max-width: 260px;
-  height: auto;
-  margin: 0;
-  border-radius: 14px;
+  display: inline-block;
+  width: auto;
+  max-width: 46%;
+  max-height: 520px;
+  margin: .6rem .4rem;
+  vertical-align: top;
 }
