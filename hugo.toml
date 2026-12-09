@@ -8,9 +8,9 @@ theme = "hugo-theme-freaky"
 [params]
   handle = "dynamick"
   name = "Michele Gobbi"
-  bio = "Front-end software engineer e UI/UX component designer a Verona. Web app in React, con attenzione all'esperienza d'uso."
+  bio = "Front-end software engineer e UI/UX component designer. Web app in React, con attenzione all'esperienza d'uso."
   location = "Verona, Italia"
-  description = "Michele Gobbi: front-end software engineer e UI/UX component designer a Verona. Web app in React, progetti e foto."
+  description = "Michele Gobbi: front-end software engineer e UI/UX component designer. Web app in React, progetti e foto."
   current_roles = [
     "Front-end software engineer",
     "UI/UX component designer",
@@ -19,7 +19,7 @@ theme = "hugo-theme-freaky"
   ]
 
   [params.about]
-    lead = "Front-end software engineer e web app developer a Verona, focalizzato su applicazioni React ad alta qualità e sui componenti UI/UX."
+    lead = "Front-end software engineer e web app developer, focalizzato su applicazioni React e sui componenti UI/UX."
     body = """Vengo da un percorso ampio: siti e marketplace con Ruby on Rails e Laravel, e sperimentazioni con 3D e intelligenza artificiale. Oggi mi occupo di sviluppo front-end e di web app in React e TypeScript, con un'attenzione particolare ai componenti UI/UX: interfacce chiare, accessibili e coerenti.
 
 Negli ultimi progetti ho realizzato un assistente AI 3D interattivo, un'app Lost & Found con verifica della proprietà tramite AI, un'app Android in Kotlin e Jetpack Compose e ZonaViva, una mappa per individuare le opportunità di business sul territorio.

@@ -95,3 +95,13 @@
   margin: .6rem .4rem;
   vertical-align: top;
 }
+
+/* Links inside the About text: accent color and underline, so they read as links */
+.about-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-body a:hover {
+  opacity: .8;
+}

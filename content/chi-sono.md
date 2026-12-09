@@ -1,10 +1,10 @@
 ---
 title: "Chi sono"
-description: "Chi è Michele Gobbi: front-end software engineer e UI/UX component designer a Verona, con React, Rails, Laravel, 3D e AI."
+description: "Chi è Michele Gobbi: front-end software engineer e UI/UX component designer, con React, Rails, Laravel, 3D e AI."
 url: "/chi-sono/"
 ---
 
-Sono Michele Gobbi, front-end software engineer e web app developer a Verona. Lavoro in TeamSystem e il mio focus oggi è lo sviluppo di applicazioni React ad alta qualità, con un'attenzione particolare ai componenti UI/UX e all'esperienza di chi le usa.
+Sono Michele Gobbi, front-end software engineer e web app developer. Lavoro in TeamSystem e il mio focus oggi è lo sviluppo di applicazioni React, con un'attenzione particolare ai componenti UI/UX e all'esperienza di chi le usa.
 
 Vengo da un percorso ampio: siti e marketplace con Ruby on Rails e Laravel, e sperimentazioni con 3D e intelligenza artificiale.
 
