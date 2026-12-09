@@ -3,6 +3,7 @@ title: "ZonaViva"
 description: "Un'applicazione che individua le opportunità di business analizzando la densità di popolazione e la distribuzione dei servizi esistenti in un'area. Suggerisce le attività che mancano, in base alle lacune geografiche e ai dati demografici."
 weight: 4
 logo: "images/projects/zonaviva/icon.png"
+image: "images/projects/zonaviva/mappa-opportunita.jpg"
 logo_full: "images/projects/zonaviva/logo-dark.png"
 tags: ["React", "TypeScript", "Vite", "Leaflet", "Gemini"]
 repo: "https://github.com/dynamick/find-your-business"
