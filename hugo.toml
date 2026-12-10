@@ -8,6 +8,7 @@ theme = "hugo-theme-freaky"
 [params]
   handle = "dynamick"
   name = "Michele Gobbi"
+  aka = "Dynamick"
   bio = "Front-end software engineer e UI/UX component designer. Web app in React, UX mindset."
   location = "Verona, Italia"
   description = "Michele Gobbi: front-end software engineer e UI/UX component designer. Web app in React, progetti e foto."
