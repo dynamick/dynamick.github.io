@@ -26,10 +26,10 @@
   </div>
 
   <p class="project-actions">
-    {{ with .Params.external_url }}<a class="project-btn" href="{{ . }}" target="_blank" rel="noopener">Demo →</a>{{ end }}
-    {{ with .Params.repo }}<a class="project-btn project-btn-alt" href="{{ . }}" target="_blank" rel="noopener">Codice</a>{{ end }}
+    {{ with .Params.external_url }}<a class="project-btn" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "project_demo" }}</a>{{ end }}
+    {{ with .Params.repo }}<a class="project-btn project-btn-alt" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "project_code" }}</a>{{ end }}
   </p>
 
-  <p class="back"><a href="{{ `/` | relURL }}#projects">← tutti i progetti</a></p>
+  <p class="back"><a href="{{ "/" | relLangURL }}#projects">{{ i18n "back_projects" }}</a></p>
 </article>
 {{ end }}

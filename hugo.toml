@@ -8,7 +8,7 @@ theme = "hugo-theme-freaky"
 [params]
   handle = "dynamick"
   name = "Michele Gobbi"
-  bio = "Front-end software engineer e UI/UX component designer. Web app in React, con attenzione all'esperienza d'uso."
+  bio = "Front-end software engineer e UI/UX component designer. Web app in React, con UX mindset."
   location = "Verona, Italia"
   description = "Michele Gobbi: front-end software engineer e UI/UX component designer. Web app in React, progetti e foto."
   current_roles = [
@@ -34,6 +34,30 @@ Fuori dal lavoro sono appassionato di IoT e uso il Raspberry Pi per i miei proge
   label = "Italiano"
   weight = 1
   locale = "it-IT"
+
+[languages.en]
+  label = "English"
+  weight = 2
+  locale = "en-US"
+
+  [languages.en.params]
+    bio = "Front-end software engineer and UI/UX component designer. Web apps in React, with a UX mindset."
+    location = "Verona, Italy"
+    description = "Michele Gobbi: front-end software engineer and UI/UX component designer. React web apps, projects and photos."
+    current_roles = [
+      "Front-end software engineer",
+      "UI/UX component designer",
+      "Web app developer",
+      "Experiments with 3D and AI",
+    ]
+
+    [languages.en.params.about]
+      lead = "Front-end software engineer and web app developer, focused on React applications and UI/UX components."
+      body = """I come from a broad background: websites and marketplaces with Ruby on Rails and Laravel, and experiments with 3D and artificial intelligence. Today I work on front-end development and web apps in React and TypeScript, with a particular focus on UI/UX components: clear, accessible and consistent interfaces.
+
+My recent projects include an interactive 3D AI assistant, a Lost & Found app with AI-based ownership verification, an Android app in Kotlin and Jetpack Compose, and ZonaViva, a map for finding business opportunities in an area.
+
+Outside work I am passionate about IoT and I use the Raspberry Pi for my personal projects, which I publish on <a href="https://www.hackster.io/dynamick" target="_blank" rel="noopener">Hackster</a>. I am also an amateur photographer: my photos are on <a href="https://500px.com/p/dynamick" target="_blank" rel="noopener">500px</a>. I like things done with care."""
 
 [markup.goldmark.renderer]
   unsafe = false

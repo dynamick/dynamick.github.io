@@ -88,7 +88,7 @@
 
 {{ if or .Site.Params.about .Site.Params.tracks }}
 <section id="about" class="section about reveal">
-  {{ partial "section-title.html" "chi sono" }}
+  {{ partial "section-title.html" (i18n "section_about") }}
   {{ with .Site.Params.about }}
   <p class="about-lead">{{ .lead }}</p>
   <p class="about-body">{{ .body | replaceRE `\r?\n` "<br>" | safeHTML }}</p>
@@ -114,7 +114,7 @@
 {{ $projects := where .Site.RegularPages "Section" "projects" }}
 {{ if gt (len $projects) 0 }}
 <section id="projects" class="section reveal">
-  {{ partial "section-title.html" "progetti" }}
+  {{ partial "section-title.html" (i18n "section_projects") }}
   {{ $limit := 4 }}
   <div class="project-list" id="project-list">
     {{ range $i, $p := $projects }}
@@ -134,7 +134,7 @@
 {{ $publications := where .Site.RegularPages "Section" "publications" }}
 {{ if gt (len $publications) 0 }}
 <section id="publications" class="section reveal">
-  {{ partial "section-title.html" "pubblicazioni" }}
+  {{ partial "section-title.html" (i18n "section_publications") }}
   <ul class="pub-list">
     {{ range $publications }}
       {{ partial "pub-row.html" . }}
@@ -146,7 +146,7 @@
 {{ $articles := where .Site.RegularPages "Section" "articles" }}
 {{ if gt (len $articles) 0 }}
 <section id="articles" class="section reveal">
-  {{ partial "section-title.html" "articoli" }}
+  {{ partial "section-title.html" (i18n "section_articles") }}
   <ul class="post-list">
     {{ range $articles }}
       {{ partial "post-row.html" . }}
@@ -158,7 +158,7 @@
 {{ $blogs := where .Site.RegularPages "Section" "blogs" }}
 {{ if gt (len $blogs) 0 }}
 <section id="blogs" class="section reveal">
-  {{ partial "section-title.html" "blog" }}
+  {{ partial "section-title.html" (i18n "section_blog") }}
   <ul class="post-list">
     {{ range $blogs }}
       {{ partial "post-row.html" . }}
@@ -168,11 +168,11 @@
 {{ end }}
 
 <section id="contact" class="section contact reveal">
-  {{ partial "section-title.html" "contatti" }}
-  <p class="contact-lead">Puoi trovarmi sui canali qui sotto.</p>
+  {{ partial "section-title.html" (i18n "section_contact") }}
+  <p class="contact-lead">{{ i18n "contact_lead" }}</p>
 
     <div class="contact-alt">
-      <p class="contact-alt-title">Dove trovarmi</p>
+      <p class="contact-alt-title">{{ i18n "contact_where" }}</p>
       <ul class="contact-links">
         {{ with .Site.Params.social.github }}<li><a href="{{ . }}" target="_blank" rel="noopener">github</a></li>{{ end }}
         {{ with .Site.Params.social.gitlab }}<li><a href="{{ . }}" target="_blank" rel="noopener">gitlab</a></li>{{ end }}
@@ -183,7 +183,7 @@
         {{ with .Site.Params.social.instagram }}<li><a href="{{ . }}" target="_blank" rel="noopener">instagram</a></li>{{ end }}
         {{ with .Site.Params.social.facebook }}<li><a href="{{ . }}" target="_blank" rel="noopener">facebook</a></li>{{ end }}
         {{ with .Site.Params.cv }}
-        <li><a href="{{ . | relURL }}" target="_blank" rel="noopener">download cv</a></li>
+        <li><a href="{{ . | relURL }}" target="_blank" rel="noopener">{{ i18n "contact_cv" }}</a></li>
         {{ end }}
       </ul>
     </div>
