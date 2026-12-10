@@ -5,6 +5,31 @@
 <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
 
+{{/* Open Graph and Twitter card: the preview shown when the link is shared */}}
+{{ $ogTitle := printf "%s aka %s" .Site.Params.name .Site.Params.aka }}
+{{ if not .IsHome }}{{ $ogTitle = printf "%s · %s" (.Title | plainify) .Site.Params.name }}{{ end }}
+{{ $ogDescription := .Description | default .Site.Params.description | plainify | truncate 220 }}
+{{/* Projects show their own cover (16:9); every other page uses the generic 1200x630 card */}}
+{{ $ogImage := "images/og-image.png" | absURL }}
+{{ with .Params.image }}{{ $ogImage = . | absURL }}{{ end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ .Site.Params.name }}">
+<meta property="og:title" content="{{ $ogTitle | plainify }}">
+<meta property="og:description" content="{{ $ogDescription }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogImage }}">
+{{ if not .Params.image }}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{{ end }}
+<meta property="og:image:alt" content="{{ $ogTitle | plainify }}">
+<meta property="og:locale" content="{{ .Site.Language.Locale }}">
+{{ range .AllTranslations }}{{ if ne .Language.Locale $.Site.Language.Locale }}
+<meta property="og:locale:alternate" content="{{ .Language.Locale }}">
+{{ end }}{{ end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $ogTitle | plainify }}">
+<meta name="twitter:description" content="{{ $ogDescription }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
 {{/* Alternate language versions of this page, for search engines */}}
 {{ range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
