@@ -1,22 +1,51 @@
 {{/* Site-level stylesheet, loaded after the theme CSS */}}
 <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
 
-{{/* Favicons: the octopus mark from the header */}}
+{{/* Favicons: the octopus mark from the header (the theme already links favicon.svg) */}}
 <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
 
-{{/* Cookie consent: Google Tag Manager (GTM-MTCP5RVL) loads only after the visitor accepts. */}}
+{{/* Alternate language versions of this page, for search engines */}}
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+
+{{/* Language choice and cookie consent. Google Tag Manager (GTM-MTCP5RVL) loads only after the visitor accepts. */}}
 <script>
 (function () {
-  var KEY = 'cookie-consent';
+  var IT_ROOT = "{{ "/" | relURL }}";
+  var EN_ROOT = "{{ "/en/" | relURL }}";
+  var LANG_KEY = 'lang-choice';
+  var CONSENT_KEY = 'cookie-consent';
   var GTM_ID = 'GTM-MTCP5RVL';
+  var T = {{ dict "label" (i18n "cookie_label") "text" (i18n "cookie_text") "accept" (i18n "cookie_accept") "reject" (i18n "cookie_reject") | jsonify | safeJS }};
 
-  function readChoice() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  function readValue(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
   }
-  function saveChoice(value) {
-    try { localStorage.setItem(KEY, value); } catch (e) { /* storage blocked: the banner will show again */ }
+  function storeValue(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked: the choice is not remembered */ }
   }
+
+  // Called by the header switcher: an explicit choice always wins over the browser language.
+  window.setLanguage = function (lang) {
+    storeValue(LANG_KEY, lang);
+  };
+
+  // Without a stored choice, pick the language from the browser: English browsers get /en/, others get Italian.
+  (function chooseLanguage() {
+    if (readValue(LANG_KEY)) return;
+    var browser = (navigator.language || '').toLowerCase();
+    var wanted = browser.indexOf('en') === 0 ? 'en' : 'it';
+    var path = location.pathname;
+    var inEnglish = path.indexOf(EN_ROOT) === 0;
+    var inItalian = path.indexOf(IT_ROOT) === 0;
+    if (wanted === 'en' && !inEnglish && inItalian) {
+      location.replace(EN_ROOT + path.slice(IT_ROOT.length) + location.search + location.hash);
+    } else if (wanted === 'it' && inEnglish) {
+      location.replace(IT_ROOT + path.slice(EN_ROOT.length) + location.search + location.hash);
+    }
+  })();
 
   function loadGTM() {
     if (window.__gtmLoaded) return;
@@ -41,17 +70,17 @@
     b.id = 'cookie-banner';
     b.className = 'cookie-banner';
     b.setAttribute('role', 'dialog');
-    b.setAttribute('aria-label', 'Consenso ai cookie');
+    b.setAttribute('aria-label', T.label);
     b.innerHTML =
-      '<p>Uso Google Tag Manager per misurare le visite al sito. Accetti il tracciamento?</p>' +
+      '<p>' + T.text + '</p>' +
       '<div class="cookie-actions">' +
-      '<button type="button" class="cookie-btn" data-choice="rejected">Rifiuta</button>' +
-      '<button type="button" class="cookie-btn cookie-btn-primary" data-choice="accepted">Accetta</button>' +
+      '<button type="button" class="cookie-btn" data-choice="rejected">' + T.reject + '</button>' +
+      '<button type="button" class="cookie-btn cookie-btn-primary" data-choice="accepted">' + T.accept + '</button>' +
       '</div>';
     b.addEventListener('click', function (e) {
       var choice = e.target.getAttribute && e.target.getAttribute('data-choice');
       if (!choice) return;
-      saveChoice(choice);
+      storeValue(CONSENT_KEY, choice);
       hideBanner();
       if (choice === 'accepted') loadGTM();
     });
@@ -61,10 +90,10 @@
   // Footer link: reopen the banner to change the choice.
   window.openCookieSettings = showBanner;
 
-  var choice = readChoice();
-  if (choice === 'accepted') {
+  var consent = readValue(CONSENT_KEY);
+  if (consent === 'accepted') {
     loadGTM();
-  } else if (choice !== 'rejected') {
+  } else if (consent !== 'rejected') {
     document.addEventListener('DOMContentLoaded', showBanner);
   }
 })();

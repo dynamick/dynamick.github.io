@@ -8,6 +8,6 @@
   <div class="prose">
     {{ .Content }}
   </div>
-  <p class="back"><a href="{{ `/` | relURL }}#{{ if eq .Section `projects` }}projects{{ else if eq .Section `publications` }}publications{{ else if eq .Section `blogs` }}blogs{{ else if eq .Section `articles` }}articles{{ else }}home{{ end }}">← indietro</a></p>
+  <p class="back"><a href="{{ "/" | relLangURL }}#{{ if eq .Section `projects` }}projects{{ else if eq .Section `publications` }}publications{{ else if eq .Section `blogs` }}blogs{{ else if eq .Section `articles` }}articles{{ else }}home{{ end }}">{{ i18n "back_home" }}</a></p>
 </article>
 {{ end }}

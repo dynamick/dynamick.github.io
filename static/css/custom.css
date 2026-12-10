@@ -152,3 +152,25 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Language switcher in the header */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .8rem;
+  margin-left: .5rem;
+}
+.lang-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.lang-link:hover,
+.lang-link.is-active {
+  color: var(--accent);
+}
+.lang-sep {
+  color: var(--muted);
+}

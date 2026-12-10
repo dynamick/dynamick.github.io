@@ -1,27 +1,45 @@
+{{/* Language links: the same page in the other language, or that language's home when there is no translation */}}
+{{ $itLink := "" }}
+{{ $enLink := "" }}
+{{ if eq .Language.Lang "en" }}
+  {{ $enLink = .RelPermalink }}
+  {{ $itLink = "/" | relURL }}
+  {{ with .Translations }}{{ $itLink = (index . 0).RelPermalink }}{{ end }}
+{{ else }}
+  {{ $itLink = .RelPermalink }}
+  {{ $enLink = "/en/" | relURL }}
+  {{ with .Translations }}{{ $enLink = (index . 0).RelPermalink }}{{ end }}
+{{ end }}
+
 <header class="site-header">
   <nav class="container nav">
-    <a href="{{ `/` | relURL }}#home" class="logo" aria-label="{{ .Site.Title }} home">
+    <a href="{{ "/" | relLangURL }}#home" class="logo" aria-label="{{ .Site.Title }} home">
       {{ partial "octopus.html" (dict "class" "logo-octo" "width" 22 "height" 22) }}
       <span class="logo-text">{{ .Site.Params.handle | default .Site.Title }}</span>
     </a>
     <ul class="nav-links">
       {{ if or .Site.Params.about .Site.Params.tracks }}
-      <li><a href="{{ `/` | relURL }}#about">Chi sono</a></li>
+      <li><a href="{{ "/" | relLangURL }}#about">{{ i18n "nav_about" }}</a></li>
       {{ end }}
       {{ if gt (len (where .Site.RegularPages "Section" "projects")) 0 }}
-      <li><a href="{{ `/` | relURL }}#projects">Progetti</a></li>
+      <li><a href="{{ "/" | relLangURL }}#projects">{{ i18n "nav_projects" }}</a></li>
       {{ end }}
       {{ if gt (len (where .Site.RegularPages "Section" "publications")) 0 }}
-      <li><a href="{{ `/` | relURL }}#publications">Pubblicazioni</a></li>
+      <li><a href="{{ "/" | relLangURL }}#publications">{{ i18n "nav_publications" }}</a></li>
       {{ end }}
       {{ if gt (len (where .Site.RegularPages "Section" "articles")) 0 }}
-      <li><a href="{{ `/` | relURL }}#articles">Articoli</a></li>
+      <li><a href="{{ "/" | relLangURL }}#articles">{{ i18n "nav_articles" }}</a></li>
       {{ end }}
       {{ if gt (len (where .Site.RegularPages "Section" "blogs")) 0 }}
-      <li><a href="{{ `/` | relURL }}#blogs">Blog</a></li>
+      <li><a href="{{ "/" | relLangURL }}#blogs">{{ i18n "nav_blog" }}</a></li>
       {{ end }}
-      <li><a href="{{ `/` | relURL }}#contact">Contatti</a></li>
+      <li><a href="{{ "/" | relLangURL }}#contact">{{ i18n "nav_contact" }}</a></li>
     </ul>
+    <nav class="lang-switch" aria-label="{{ i18n "lang_label" }}">
+      <a href="{{ $itLink }}" lang="it" hreflang="it" class="lang-link{{ if eq .Language.Lang "it" }} is-active{{ end }}" onclick="setLanguage('it')">IT</a>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <a href="{{ $enLink }}" lang="en" hreflang="en" class="lang-link{{ if eq .Language.Lang "en" }} is-active{{ end }}" onclick="setLanguage('en')">EN</a>
+    </nav>
     {{ with .Site.Params.cv }}
     <a class="cv-btn" href="{{ . | relURL }}" target="_blank" rel="noopener">CV</a>
     {{ end }}
