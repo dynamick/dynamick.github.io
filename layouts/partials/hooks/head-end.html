@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
 
 {{/* Open Graph and Twitter card: the preview shown when the link is shared */}}
-{{ $ogTitle := printf "%s aka %s" .Site.Params.name .Site.Params.aka }}
+{{ $ogTitle := index .Site.Params.current_roles 0 }}
 {{ if not .IsHome }}{{ $ogTitle = printf "%s · %s" (.Title | plainify) .Site.Params.name }}{{ end }}
 {{ $ogDescription := .Description | default .Site.Params.description | plainify | truncate 220 }}
 {{/* Projects show their own cover (16:9); every other page uses the generic 1200x630 card */}}
