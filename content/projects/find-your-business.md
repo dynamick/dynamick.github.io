@@ -6,6 +6,7 @@ logo: "images/projects/zonaviva/icon.png"
 image: "images/projects/zonaviva/mappa-opportunita.jpg"
 logo_full: "images/projects/zonaviva/logo-dark.png"
 tags: ["React", "TypeScript", "Vite", "Leaflet", "Gemini"]
+external_url: "https://zonaviva.ai.studio/"
 repo: "https://github.com/dynamick/find-your-business"
 ---
 
