@@ -8,7 +8,7 @@ theme = "hugo-theme-freaky"
 [params]
   handle = "dynamick"
   name = "Michele Gobbi"
-  bio = "Front-end software engineer e UI/UX component designer. Web app in React, ux mindset."
+  bio = "Front-end software engineer e UI/UX component designer. Web app in React, UX mindset."
   location = "Verona, Italia"
   description = "Michele Gobbi: front-end software engineer e UI/UX component designer. Web app in React, progetti e foto."
   current_roles = [
@@ -39,7 +39,7 @@ Fuori dal lavoro sono appassionato di IoT e uso il Raspberry Pi per i miei proge
   locale = "en-US"
 
   [languages.en.params]
-    bio = "Front-end software engineer and UI/UX component designer. Web apps in React, with ux mindset."
+    bio = "Front-end software engineer and UI/UX component designer. Web apps in React, with UX mindset."
     location = "Verona, Italy"
     description = "Michele Gobbi: front-end software engineer and UI/UX component designer. React web apps, projects and photos."
     current_roles = [
