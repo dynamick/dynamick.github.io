@@ -6,6 +6,7 @@ image: "images/projects/sosia/banner.jpg"
 logo: "images/projects/sosia/icon.png"
 tags: ["Kotlin", "Jetpack Compose", "Firebase", "Firebase AI Logic", "Android"]
 external_url: "https://sosia.dynamick.it"
+play_url: "https://play.google.com/store/apps/details?id=com.aistudio.sosia.krmvqx"
 repo: "https://github.com/dynamick/Sosia"
 ---
 
@@ -27,7 +28,7 @@ Sosia only uses the system photo picker, without broad gallery permissions. Shar
 
 ## Status
 
-The app is in testing.
+The app is available on Google Play.
 
 ## Screenshots
 
